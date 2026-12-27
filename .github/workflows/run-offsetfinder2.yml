@@ -12,10 +12,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: blacktop/setup-ipsw@v1
-
-      - name: Install Python Dependencies
-        run: pip3 install --break-system-packages pyimg4 capstone keystone-engine
+      - name: Install Python & ipsw CLI
+        run: |
+          pip3 install --break-system-packages pyimg4 capstone keystone-engine
+          gh release download -R blacktop/ipsw -p "*_macOS_universal.tar.gz" -O ipsw.tar.gz
+          sudo tar -xzf ipsw.tar.gz -C /usr/local/bin ipsw
+          ipsw version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Run OffsetFinder2
         run: |
