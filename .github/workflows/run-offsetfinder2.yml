@@ -23,9 +23,10 @@ jobs:
 
       - name: Run OffsetFinder2
         run: |
+          sed -i '' 's/ipsw extract --kernel/ipsw extract --kernel --device iPhone13,2/g' run.sh
           chmod +x ./run.sh
           echo "${{ github.event.inputs.ipsw_url }}" > urls.txt
-          ./run.sh urls.txt || printf "%s\n" "${{ github.event.inputs.ipsw_url }}" | ./run.sh
+          ./run.sh urls.txt
 
       - name: Upload Generated Offsets
         uses: actions/upload-artifact@v4
