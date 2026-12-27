@@ -15,8 +15,8 @@ jobs:
       - name: Install Python & ipsw CLI
         run: |
           pip3 install --break-system-packages pyimg4 capstone keystone-engine
-          gh release download -R blacktop/ipsw -p "*_macOS_universal.tar.gz" -O ipsw.tar.gz
-          sudo tar -xzf ipsw.tar.gz -C /usr/local/bin ipsw
+          gh release download -R blacktop/ipsw -p "*_macOS_universal.tar.gz"
+          sudo tar -xzf ipsw_*_macOS_universal.tar.gz -C /usr/local/bin ipsw
           ipsw version
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
