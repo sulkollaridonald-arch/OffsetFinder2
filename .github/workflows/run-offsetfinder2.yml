@@ -32,12 +32,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: terminus-offsets
-          path: |
-            *.h
-            *.txt
-            *.json
-            *.py
-            !ane_kext.py
-            !ane_offset_finder.py
-            !terminus_profile.py
-            !urls.txt
+          path: offsets/*.h
