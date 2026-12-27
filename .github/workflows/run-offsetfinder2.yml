@@ -14,7 +14,7 @@ jobs:
 
       - name: Install Python & System Dependencies
         run: |
-          pip3 install pyimg4 capstone keystone-engine
+          pip3 install --break-system-packages pyimg4 capstone keystone-engine
           brew install libirecovery || true
 
       - name: Run OffsetFinder2
