@@ -12,10 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Python & System Dependencies
+      - name: Install Python & ipsw CLI (Fast)
         run: |
           pip3 install --break-system-packages pyimg4 capstone keystone-engine
-          brew install libirecovery || true
+          curl -sL https://github.com | sudo tar -xz -C /usr/local/bin ipsw
+          ipsw --version
 
       - name: Run OffsetFinder2
         run: |
