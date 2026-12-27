@@ -15,10 +15,10 @@ jobs:
       - name: Install Python & ipsw CLI
         run: |
           pip3 install --break-system-packages pyimg4 capstone keystone-engine
-          VERSION=$(curl -s https://api.github.com/repos/blacktop/ipsw/releases/latest | grep -o '"tag_name": "[^"]*' | cut -d'"' -f4 | tr -d 'v')
-          curl -fSL "https://github.com/blacktop/ipsw/releases/latest/download/ipsw_${VERSION}_macOS_universal.tar.gz" -o ipsw.tar.gz
+          VERSION=$(curl -s https://github.com | grep -o '"tag_name": "[^"]*' | cut -d'"' -f4 | tr -d 'v')
+          curl -fSL "https://github.com{VERSION}_macOS_universal.tar.gz" -o ipsw.tar.gz
           sudo tar -xzf ipsw.tar.gz -C /usr/local/bin ipsw
-          ipsw --version
+          ipsw version
 
       - name: Run OffsetFinder2
         run: |
