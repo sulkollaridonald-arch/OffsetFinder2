@@ -1,0 +1,38 @@
+name: Run OffsetFinder2
+on:
+  workflow_dispatch:
+    inputs:
+      ipsw_url:
+        description: 'Direct Apple IPSW URL (iOS 27.0 - 27.2.1)'
+        required: true
+
+jobs:
+  find-offsets:
+    runs-on: macos-26-intel
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Python & System Dependencies
+        run: |
+          pip3 install pyimg4 capstone keystone-engine
+          brew install libirecovery || true
+
+      - name: Run OffsetFinder2
+        run: |
+          chmod +x ./run.sh
+          echo "${{ github.event.inputs.ipsw_url }}" > urls.txt
+          ./run.sh urls.txt || printf "%s\n" "${{ github.event.inputs.ipsw_url }}" | ./run.sh
+
+      - name: Upload Generated Offsets
+        uses: actions/upload-artifact@v4
+        with:
+          name: terminus-offsets
+          path: |
+            *.h
+            *.txt
+            *.json
+            *.py
+            !ane_kext.py
+            !ane_offset_finder.py
+            !terminus_profile.py
+            !urls.txt
